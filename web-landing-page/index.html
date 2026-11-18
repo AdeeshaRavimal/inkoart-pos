@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <title>Inkoart POS | Free Offline Retail &amp; Bookshop Point of Sale &mdash; KOart</title>
+    <meta name="description" content="Inkoart POS by KOart Digital Solutions: 100% Free Lifetime Community Edition POS software for Windows. Interactive counter billing, FIFO inventory, credit ledger, 80mm/58mm thermal receipts &amp; A4 reports." />
+    <meta name="keywords" content="free POS software Sri Lanka, offline POS Windows, bookshop billing software, retail inventory POS, KOart Digital Solutions, Inkoart POS" />
+    <meta name="author" content="KOart Digital Solutions" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://inkoart.online/pos" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://inkoart.online/pos" />
+    <meta property="og:site_name" content="KOart Digital Solutions" />
+    <meta property="og:title" content="Inkoart POS | Free Offline Point of Sale System by KOart" />
+    <meta property="og:description" content="Test the live counter simulator, preview your shop name on every bill, and download the 100% free Windows POS installer." />
+    <meta property="og:image" content="https://inkoart.online/koart-logo.png" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="koart-logo.png" />
+
+    <!-- Fonts: KOart Typography System -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      :root {
+        --background: 34 33% 95%;
+        --foreground: 0 0% 9%;
+        --border: 34 16% 82%;
+        --card: 38 50% 97%;
+        --card-foreground: 0 0% 9%;
+        --primary: 0 0% 9%;
+        --primary-foreground: 34 33% 95%;
+        --secondary: 347 100% 43%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 36 24% 89%;
+        --muted-foreground: 30 5% 40%;
+        --accent: 347 100% 43%;
+        --accent-foreground: 0 0% 9%;
+        --app-font-sans: 'DM Sans', sans-serif;
+        --app-font-serif: 'Bricolage Grotesque', sans-serif;
+        --app-font-mono: 'Space Mono', monospace;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--app-font-sans);
+        background-color: #f7f2eb;
+        color: #171717;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        margin: 0;
+      }
+
+      ::selection {
+        background: #db0031;
+        color: #f7f2eb;
+      }
+
+      .koart-shell {
+        min-height: 100dvh;
+        background:
+          radial-gradient(circle at 88% 3%, rgba(219, 0, 49, 0.10), transparent 28rem),
+          radial-gradient(circle at 12% 18%, rgba(23, 23, 23, 0.04), transparent 24rem),
+          #f7f2eb;
+      }
+
+      .font-display {
+        font-family: var(--app-font-serif);
+        letter-spacing: -0.045em;
+      }
+
+      .font-mono {
+        font-family: var(--app-font-mono);
+      }
+
+      /* Tactile Film Grain Overlay */
+      .grain {
+        position: relative;
+      }
+      .grain::after {
+        content: '';
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+        mix-blend-mode: multiply;
+      }
+
+      /* Frosted Warm Glass Nav Pill */
+      .nav-blur {
+        background: rgba(247, 242, 235, 0.86);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      /* Subtle Architectural Grid */
+      .hero-grid-light {
+        background-image:
+          linear-gradient(rgba(23, 23, 23, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 23, 23, 0.055) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+      .hero-grid-dark {
+        background-image:
+          linear-gradient(rgba(247, 242, 235, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(247, 242, 235, 0.06) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+
+      /* Staggered Entrance Curve */
+      .reveal-up {
+        animation: reveal-up 0.7s cubic-bezier(.2, .8, .2, 1) both;
+      }
+      .reveal-delay-1 { animation-delay: 0.08s; }
+      .reveal-delay-2 { animation-delay: 0.16s; }
+      .reveal-delay-3 { animation-delay: 0.24s; }
+      .reveal-delay-4 { animation-delay: 0.34s; }
+
+      @keyframes reveal-up {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Magnetic Diagonal Arrows */
+      .magnetic-arrow {
+        transition: transform 180ms ease;
+      }
+      .group:hover .magnetic-arrow {
+        transform: translate(3px, -3px);
+      }
+
+      /* Keycap Press Styling */
+      .pos-keycap {
+        transition: transform 140ms ease, box-shadow 140ms ease, background-color 160ms ease, border-color 160ms ease;
+      }
+      .pos-keycap:active {
+        transform: translateY(3px);
+      }
+
+      /* Jagged Receipt Bottom Edge */
+      .receipt-edge {
+        background-image: linear-gradient(135deg, #f7f2eb 50%, transparent 50%), linear-gradient(225deg, #f7f2eb 50%, transparent 50%);
+        background-position: bottom left;
+        background-size: 12px 12px;
+        background-repeat: repeat-x;
+      }
+
+      /* Hide scrollbar for horizontal mobile module pills */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="top" class="koart-shell grain text-[#171717]">
+
+      <!-- 1. Floating Pill Navbar -->
+      <header class="fixed left-0 right-0 top-4 z-40 px-4 sm:px-6">
+        <div class="nav-blur mx-auto flex h-[64px] max-w-[1180px] items-center justify-between rounded-full border border-[#171717]/12 px-4 sm:px-6 shadow-[0_12px_32px_-12px_rgba(23,23,23,0.14)]">
+          <a href="#top" class="group inline-flex items-center gap-1.5 text-[#171717]">
+            <img src="koart-logo.png" alt="KOart Digital Agency" class="h-8 w-8 sm:h-9 sm:w-9 object-contain" />
+            <span class="font-display text-[1.45rem] sm:text-[1.6rem] font-semibold leading-none tracking-[-0.07em]">art</span>
+            <span class="ml-2 rounded-full border border-[#db0031]/30 bg-[#db0031]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#db0031]">
+              POS v1.0
+            </span>
+          </a>
+
+          <nav class="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+            <a href="#simulator" class="text-[13px] font-semibold text-[#171717]/70 transition-colors hover:text-[#171717]">Live Simulator</a>
+            <a href="#modules" class="text-[13px] font-semibold text-[#171717]/70 transition-colors hover:text-[#171717]">Interactive Modules</a>
+            <a href="#whitelabel" class="text-[13px] font-semibold text-[#171717]/70 transition-colors hover:text-[#171717]">White-Label Preview</a>
+            <a href="#guide" class="text-[13px] font-semibold text-[#171717]/70 transition-colors hover:text-[#171717]">User Guide</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <a
+              href="#register"
+              class="group hidden sm:inline-flex items-center gap-2 rounded-full bg-[#db0031] px-4 py-2 text-[12px] font-bold text-[#f7f2eb] transition-transform hover:-translate-y-0.5"
+            >
+              Get Free .EXE
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="magnetic-arrow"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+
+            <button
+              type="button"
+              id="mobileNavToggle"
+              aria-label="Toggle menu"
+              onclick="toggleMobileNav()"
+              class="grid h-9 w-9 place-items-center rounded-full border border-[#171717]/15 bg-[#f7f2eb] md:hidden cursor-pointer"
+            >
+              <svg id="navBurger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+              <svg id="navClose" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileNavDrawer" class="hidden mx-auto mt-2 max-w-[1180px] rounded-3xl border border-[#171717]/12 bg-[#f7f2eb] p-4 shadow-xl md:hidden">
+          <div class="flex flex-col divide-y divide-[#171717]/10 text-sm font-semibold">
+            <a href="#simulator" onclick="closeMobileNav()" class="py-3">Live Simulator</a>
+            <a href="#modules" onclick="closeMobileNav()" class="py-3">Interactive Modules</a>
+            <a href="#whitelabel" onclick="closeMobileNav()" class="py-3">White-Label Preview</a>
+            <a href="#guide" onclick="closeMobileNav()" class="py-3">User Guide (PDF)</a>
+          </div>
+          <a href="#register" onclick="closeMobileNav()" class="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#db0031] py-3 text-xs font-bold text-[#f7f2eb]">
+            Get Free .EXE Installer
+          </a>
+        </div>
+      </header>
+
+      <!-- 2. Hero Section (Warm Cream Top Stage + Live Interactive POS Terminal & Emerging Thermal Receipt) -->
+      <section class="relative overflow-hidden pt-28 pb-20 sm:pt-36 md:pb-28">
+        <div class="hero-grid-light pointer-events-none absolute inset-0 opacity-75"></div>
+
+        <div class="relative mx-auto max-w-[1220px] px-4 sm:px-8">
+          <!-- Centered Editorial Launch Header -->
+          <div class="mx-auto max-w-[900px] text-center">
+            <div class="reveal-up inline-flex items-center gap-2.5 rounded-full border border-[#171717]/12 bg-[#e9e1d5] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#171717]">
+              <span class="h-2 w-2 rounded-full bg-[#db0031]"></span>
+              <span>0 LKR &bull; Free Community Edition &bull; Windows 10/11</span>
+            </div>
+
+            <h1 class="font-display reveal-up reveal-delay-1 mt-7 text-[clamp(3.1rem,7.2vw,6.8rem)] font-semibold leading-[.88] text-[#171717]">
+              Software that rings up faster than your queue.
+            </h1>
+
+            <p class="reveal-up reveal-delay-2 mx-auto mt-6 max-w-[610px] text-[17px] leading-7 text-[#171717]/70 sm:text-[18px]">
+              An offline-first desktop POS built by <strong class="text-[#171717]">KOart</strong> for Sri Lankan bookshops, supermarts, and retail counters. Click items below to test the live till &amp; thermal receipt.
+            </p>
+
+            <div class="reveal-up reveal-delay-3 mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#register"
+                class="group inline-flex items-center gap-3 rounded-full bg-[#171717] px-6 py-3.5 text-sm font-bold text-[#f7f2eb] transition-transform hover:-translate-y-0.5"
+              >
+                <span>Register &amp; Download (.exe)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="magnetic-arrow text-[#db0031]"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+              <a
+                href="#whitelabel"
+                class="inline-flex items-center gap-2 rounded-full border border-[#171717]/20 bg-[#f7f2eb] px-5 py-3.5 text-sm font-semibold text-[#171717] transition-colors hover:border-[#db0031] hover:text-[#db0031]"
+              >
+                <span>Preview Your Shop Name on Bills</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Desktop POS Simulator + Emerging 80mm Thermal Receipt -->
+          <div id="simulator" class="reveal-up reveal-delay-4 mt-14 scroll-mt-24">
+            <div class="grid items-start gap-6 lg:grid-cols-[1.35fr_.65fr]">
+
+              <!-- Left: Simulated Desktop POS App Window -->
+              <div class="rounded-[26px] border-2 border-[#171717] bg-[#171717] p-4 text-[#f7f2eb] shadow-[0_28px_60px_-18px_rgba(23,23,23,0.4)] sm:p-6">
+                <!-- Window Chrome Header -->
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f7f2eb]/12 pb-4">
+                  <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-3 w-3 rounded-full bg-[#db0031]"></span>
+                      <span class="h-3 w-3 rounded-full bg-[#f7f2eb]/30"></span>
+                      <span class="h-3 w-3 rounded-full bg-[#f7f2eb]/30"></span>
+                    </div>
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#f7f2eb]/60">
+                      INKOART POS // LIVE SANDBOX TERMINAL
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="rounded-full bg-[#db0031]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#db0031]">
+                      SQLITE OFFLINE READY
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Quick Click Inventory / Service Shelf -->
+                <div class="mt-5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#f7f2eb]/55">
+                      Tap items to scan into active cart:
+                    </span>
+                    <button
+                      type="button"
+                      onclick="simClearCart()"
+                      class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#db0031] hover:underline cursor-pointer"
+                    >
+                      Clear Cart
+                    </button>
+                  </div>
+
+                  <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                    <button
+                      type="button"
+                      onclick="simAddItem('CR Book 120p Ruled', 240)"
+                      class="group rounded-2xl border border-[#f7f2eb]/12 bg-[#353535] p-3 text-left transition-all hover:border-[#db0031] hover:-translate-y-0.5 cursor-pointer"
+                    >
+                      <span class="font-mono text-[9px] uppercase text-[#db0031]">BK-120</span>
+                      <div class="mt-1 text-xs font-bold text-[#f7f2eb]">CR Book 120p</div>
+                      <div class="mt-1 font-mono text-xs text-[#f7f2eb]/70">Rs. 240.00</div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="simAddItem('Atlas Chooty Pen', 45)"
+                      class="group rounded-2xl border border-[#f7f2eb]/12 bg-[#353535] p-3 text-left transition-all hover:border-[#db0031] hover:-translate-y-0.5 cursor-pointer"
+                    >
+                      <span class="font-mono text-[9px] uppercase text-[#db0031]">ST-PEN</span>
+                      <div class="mt-1 text-xs font-bold text-[#f7f2eb]">Atlas Chooty Pen</div>
+                      <div class="mt-1 font-mono text-xs text-[#f7f2eb]/70">Rs. 45.00</div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="simAddItem('Photocopy A4 (B&W)', 15)"
+                      class="group rounded-2xl border border-[#f7f2eb]/12 bg-[#353535] p-3 text-left transition-all hover:border-[#db0031] hover:-translate-y-0.5 cursor-pointer"
+                    >
+                      <span class="font-mono text-[9px] uppercase text-[#db0031]">SRV-F3</span>
+                      <div class="mt-1 text-xs font-bold text-[#f7f2eb]">Photocopy A4</div>
+                      <div class="mt-1 font-mono text-xs text-[#f7f2eb]/70">Rs. 15.00</div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="simAddItem('USB 32GB Flash Drive', 2150)"
+                      class="group rounded-2xl border border-[#f7f2eb]/12 bg-[#353535] p-3 text-left transition-all hover:border-[#db0031] hover:-translate-y-0.5 cursor-pointer"
+                    >
+                      <span class="font-mono text-[9px] uppercase text-[#db0031]">EL-USB</span>
+                      <div class="mt-1 text-xs font-bold text-[#f7f2eb]">USB 32GB Drive</div>
+                      <div class="mt-1 font-mono text-xs text-[#f7f2eb]/70">Rs. 2,150.00</div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Active Cart Table -->
+                <div class="mt-5 rounded-2xl border border-[#f7f2eb]/10 bg-[#0e0e0e] p-4">
+                  <div class="flex items-center justify-between border-b border-[#f7f2eb]/10 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#f7f2eb]/50">
+                    <span>Active Counter Cart</span>
+                    <span id="simItemCount">3 items</span>
+                  </div>
+
+                  <div id="simCartList" class="mt-2 min-h-[156px] divide-y divide-[#f7f2eb]/8">
+                    <!-- Dynamic items populated by JS -->
+                  </div>
+
+                  <!-- Discount & Payment Mode Bar -->
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#f7f2eb]/12 pt-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        id="simDiscountBtn"
+                        onclick="simToggleDiscount()"
+                        class="rounded-full border border-[#f7f2eb]/20 px-3 py-1.5 font-mono text-[11px] font-bold text-[#f7f2eb]/80 transition-colors hover:border-[#db0031] cursor-pointer"
+                      >
+                        [F4] 5% Bill Discount: OFF
+                      </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        id="payCashBtn"
+                        onclick="simSetPayment('CASH')"
+                        class="rounded-full bg-[#db0031] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#f7f2eb] transition-colors cursor-pointer"
+                      >
+                        [+] CASH
+                      </button>
+                      <button
+                        type="button"
+                        id="payCardBtn"
+                        onclick="simSetPayment('CARD')"
+                        class="rounded-full border border-[#f7f2eb]/20 px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#f7f2eb]/80 transition-colors cursor-pointer"
+                      >
+                        [-] CARD
+                      </button>
+                      <button
+                        type="button"
+                        id="payCreditBtn"
+                        onclick="simSetPayment('CREDIT')"
+                        class="rounded-full border border-[#f7f2eb]/20 px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#f7f2eb]/80 transition-colors cursor-pointer"
+                      >
+                        [F6] CREDIT
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Emerging 80mm Thermal Printer Slot & Paper Slip -->
+              <div class="relative mx-auto w-full max-w-[360px] lg:max-w-none">
+                <!-- Thermal Printer Slot Bar -->
+                <div class="mx-auto h-5 w-[92%] rounded-full border-2 border-[#171717] bg-[#353535] shadow-inner"></div>
+
+                <!-- Emerging Paper Receipt -->
+                <div class="relative -mt-2.5 mx-auto w-[88%] bg-[#e9e1d5] px-5 pt-6 pb-8 text-[#171717] shadow-[0_24px_45px_-14px_rgba(23,23,23,0.28)] border-x border-[#171717]/15">
+                  <div class="text-center border-b border-dashed border-[#171717]/30 pb-3">
+                    <div class="font-display text-lg font-bold tracking-tight">DEMO RETAIL MART</div>
+                    <div class="font-mono text-[10px] text-[#707070]">Colombo &bull; Tel: +94 76 532 8415</div>
+                    <div class="mt-2 inline-block rounded bg-[#171717] px-2 py-0.5 font-mono text-[10px] font-bold text-[#f7f2eb]">
+                      <span id="recPayBadge">CASH RECEIPT</span> &bull; #INV-0482
+                    </div>
+                  </div>
+
+                  <div id="simReceiptItems" class="mt-3 space-y-1.5 border-b border-dashed border-[#171717]/30 pb-3 font-mono text-[11px]">
+                    <!-- Populated dynamically -->
+                  </div>
+
+                  <div class="mt-3 space-y-1 font-mono text-[11px]">
+                    <div class="flex justify-between text-[#707070]">
+                      <span>SUBTOTAL</span>
+                      <span id="recSubtotal">Rs. 0.00</span>
+                    </div>
+                    <div id="recDiscountRow" class="hidden flex justify-between text-[#db0031] font-bold">
+                      <span>BILL DISCOUNT (5%)</span>
+                      <span id="recDiscount">-Rs. 0.00</span>
+                    </div>
+                    <div class="flex justify-between border-t border-[#171717]/20 pt-1.5 text-sm font-bold text-[#171717]">
+                      <span>NET TOTAL</span>
+                      <span id="recTotal">Rs. 0.00</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 border-t border-dashed border-[#171717]/25 pt-3 text-center font-mono text-[9px] text-[#707070]">
+                    <div>Thank you for shopping with us!</div>
+                    <div class="mt-1 font-bold text-[#171717]">POS Software Powered by Inkoart &bull; inkoart.online</div>
+                  </div>
+
+                  <!-- Jagged Sawtooth Bottom Edge -->
+                  <div class="receipt-edge absolute -bottom-[11px] left-0 right-0 h-[12px]"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Mechanical Keyboard Speed Strip (#171717 Dark Stage) -->
+      <section class="relative overflow-hidden bg-[#171717] py-16 text-[#f7f2eb] sm:py-20">
+        <div class="hero-grid-dark pointer-events-none absolute inset-0 opacity-50"></div>
+
+        <div class="relative mx-auto max-w-[1180px] px-4 sm:px-8">
+          <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#db0031]">01 / Counter Ergonomics</span>
+              <h2 class="font-display mt-2 text-[clamp(2.2rem,4.5vw,3.8rem)] font-semibold leading-[.92]">
+                Bill 100% mouse-free.
+              </h2>
+            </div>
+            <p class="max-w-[360px] text-sm leading-6 text-[#f7f2eb]/60">
+              Tap any mechanical shortcut key below to see how your cashiers finish checkouts in under two seconds.
+            </p>
+          </div>
+
+          <!-- Mechanical Keycaps Row -->
+          <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" id="keycapGrid">
+            <button type="button" onclick="selectKeycap(0)" class="pos-keycap rounded-2xl border border-[#f7f2eb]/15 bg-[#353535] p-4 text-left shadow-[0_5px_0_#0a0a0a] cursor-pointer">
+              <div class="font-mono text-xs font-bold text-[#db0031]">ENTER</div>
+              <div class="mt-2 text-sm font-bold text-[#f7f2eb]">Scan / Add</div>
+            </button>
+            <button type="button" onclick="selectKeycap(1)" class="pos-keycap rounded-2xl border border-[#db0031] bg-[#db0031] p-4 text-left shadow-[0_5px_0_#9e0023] cursor-pointer">
+              <div class="font-mono text-xs font-bold text-[#171717]">+ or F1</div>
+              <div class="mt-2 text-sm font-bold text-[#171717]">Cash Drawer</div>
+            </button>
+            <button type="button" onclick="selectKeycap(2)" class="pos-keycap rounded-2xl border border-[#f7f2eb]/15 bg-[#353535] p-4 text-left shadow-[0_5px_0_#0a0a0a] cursor-pointer">
+              <div class="font-mono text-xs font-bold text-[#db0031]">- or F2</div>
+              <div class="mt-2 text-sm font-bold text-[#f7f2eb]">Instant Card</div>
+            </button>
+            <button type="button" onclick="selectKeycap(3)" class="pos-keycap rounded-2xl border border-[#f7f2eb]/15 bg-[#353535] p-4 text-left shadow-[0_5px_0_#0a0a0a] cursor-pointer">
+              <div class="font-mono text-xs font-bold text-[#db0031]">F3</div>
+              <div class="mt-2 text-sm font-bold text-[#f7f2eb]">Copy Services</div>
+            </button>
+            <button type="button" onclick="selectKeycap(4)" class="pos-keycap rounded-2xl border border-[#f7f2eb]/15 bg-[#353535] p-4 text-left shadow-[0_5px_0_#0a0a0a] cursor-pointer">
+              <div class="font-mono text-xs font-bold text-[#db0031]">F4</div>
+              <div class="mt-2 text-sm font-bold text-[#f7f2eb]">Bill Discount</div>
+            </button>
+            <button type="button" onclick="selectKeycap(5)" class="pos-keycap rounded-2xl border border-[#f7f2eb]/15 bg-[#353535] p-4 text-left shadow-[0_5px_0_#0a0a0a] cursor-pointer">
+              <div class="font-mono text-xs font-bold text-[#db0031]">F6</div>
+              <div class="mt-2 text-sm font-bold text-[#f7f2eb]">Credit Customer</div>
+            </button>
+          </div>
+
+          <!-- Telemetry Readout Bar -->
+          <div class="mt-6 flex flex-col justify-between gap-3 rounded-2xl border border-[#f7f2eb]/12 bg-[#0d0d0d] px-5 py-4 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-3">
+              <span id="keyTelemetryBadge" class="rounded bg-[#db0031] px-2.5 py-1 font-mono text-[11px] font-bold text-[#171717]">KEY: + / F1</span>
+              <span id="keyTelemetryText" class="text-sm font-medium text-[#f7f2eb]/85">Opens the Cash Tendered modal, computes exact customer change, prints receipt, and kicks the cash drawer.</span>
+            </div>
+            <span class="font-mono text-[11px] text-[#f7f2eb]/40">&lt; 1.8s avg. transaction</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Interactive 5-Module Switcher ("Inside the Architecture" on #e9e1d5 Warm Sand Beige) -->
+      <section id="modules" class="border-y border-[#171717]/10 bg-[#e9e1d5] py-20 sm:py-28 scroll-mt-16">
+        <div class="mx-auto max-w-[1220px] px-4 sm:px-8">
+          <div class="max-w-[700px]">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#db0031]">02 / Inside the Architecture</div>
+            <h2 class="font-display mt-3 text-[clamp(2.8rem,5.5vw,5rem)] font-semibold leading-[.88]">
+              Five core engines.<br />
+              <span class="text-[#707070]">Zero bloatware.</span>
+            </h2>
+          </div>
+
+          <div class="mt-12 grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-start">
+            <!-- Left Vertical Module Tabs (Horizontal scroll on small screens) -->
+            <div id="moduleTabs" class="no-scrollbar flex gap-2.5 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+              <!-- Populated by renderModules() -->
+            </div>
+
+            <!-- Right Dynamic Module Preview Stage -->
+            <div id="moduleStage" class="rounded-[26px] border border-[#171717]/12 bg-[#f7f2eb] p-6 shadow-[0_18px_40px_-14px_rgba(23,23,23,0.14)] sm:p-9">
+              <!-- Populated dynamically by renderModules() -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Live White-Label Receipt Customizer ("See Your Shop Name on Every Bill") -->
+      <section id="whitelabel" class="py-20 sm:py-28 scroll-mt-16">
+        <div class="mx-auto max-w-[1220px] px-4 sm:px-8">
+          <div class="grid items-center gap-12 lg:grid-cols-[.95fr_1.05fr] lg:gap-16">
+            <div>
+              <div class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#db0031]">03 / White-Label Ready</div>
+              <h2 class="font-display mt-3 text-[clamp(2.8rem,5.4vw,4.9rem)] font-semibold leading-[.88]">
+                Your shop name.<br />
+                <span class="text-[#707070]">Every bill &amp; invoice.</span>
+              </h2>
+              <p class="mt-5 max-w-[460px] text-[16px] leading-7 text-[#171717]/70">
+                Type your actual store name below to see how Inkoart POS brands your 80mm / 58mm thermal customer receipts, WhatsApp statements, and A4 reports automatically.
+              </p>
+
+              <!-- Interactive Customizer Controls -->
+              <div class="mt-8 space-y-4 rounded-[22px] border border-[#171717]/12 bg-[#e9e1d5] p-5 sm:p-6">
+                <div>
+                  <label class="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/65">
+                    Your Shop Name
+                  </label>
+                  <input
+                    type="text"
+                    id="wlShopName"
+                    value="Kandy City Bookshop &amp; Mart"
+                    oninput="updateWhiteLabelPreview()"
+                    placeholder="Enter your business name..."
+                    class="w-full rounded-xl border border-[#171717]/15 bg-[#f7f2eb] px-4 py-3 text-[15px] font-semibold text-[#171717] outline-none focus:border-[#db0031]"
+                  />
+                </div>
+
+                <div>
+                  <label class="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/65">
+                    City &amp; Hotline
+                  </label>
+                  <input
+                    type="text"
+                    id="wlShopAddress"
+                    value="Peradeniya Rd, Kandy &bull; Tel: 081 223 4455"
+                    oninput="updateWhiteLabelPreview()"
+                    placeholder="Address &amp; phone..."
+                    class="w-full rounded-xl border border-[#171717]/15 bg-[#f7f2eb] px-4 py-3 text-[14px] text-[#171717] outline-none focus:border-[#db0031]"
+                  />
+                </div>
+
+                <div>
+                  <span class="mb-2 block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/65">
+                    Shop Category Mode
+                  </span>
+                  <div class="flex flex-wrap gap-2" id="wlCatPills">
+                    <button type="button" onclick="setWlCategory('bookshop')" class="wl-cat-btn rounded-full bg-[#171717] px-3.5 py-1.5 text-xs font-bold text-[#f7f2eb] cursor-pointer">Bookshop</button>
+                    <button type="button" onclick="setWlCategory('supermart')" class="wl-cat-btn rounded-full border border-[#171717]/20 bg-[#f7f2eb] px-3.5 py-1.5 text-xs font-bold text-[#171717] cursor-pointer">Supermart</button>
+                    <button type="button" onclick="setWlCategory('hardware')" class="wl-cat-btn rounded-full border border-[#171717]/20 bg-[#f7f2eb] px-3.5 py-1.5 text-xs font-bold text-[#171717] cursor-pointer">Hardware</button>
+                    <button type="button" onclick="setWlCategory('pharmacy')" class="wl-cat-btn rounded-full border border-[#171717]/20 bg-[#f7f2eb] px-3.5 py-1.5 text-xs font-bold text-[#171717] cursor-pointer">Pharmacy</button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="prefillAndScrollToDownload()"
+                  class="group mt-2 flex w-full items-center justify-between rounded-xl bg-[#db0031] px-5 py-3.5 text-sm font-bold text-[#f7f2eb] transition-transform hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <span>Use This Shop Name &amp; Download Installer</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Live 80mm / 58mm Thermal Receipt Preview Card -->
+            <div class="rounded-[26px] border-2 border-[#171717] bg-[#f7f2eb] p-6 shadow-[12px_12px_0_#171717] sm:p-9">
+              <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-dashed border-[#171717] pb-5">
+                <div>
+                  <div class="inline-block rounded bg-[#db0031]/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#db0031]">
+                    LIVE 80MM / 58MM THERMAL RECEIPT PREVIEW
+                  </div>
+                  <h3 id="previewShopTitle" class="font-display mt-2 text-2xl font-bold text-[#171717] sm:text-3xl">
+                    Kandy City Bookshop &amp; Mart
+                  </h3>
+                  <p id="previewShopMeta" class="mt-1 font-mono text-xs text-[#707070]">
+                    Peradeniya Rd, Kandy &bull; Tel: 081 223 4455
+                  </p>
+                </div>
+                <div class="text-right font-mono text-xs">
+                  <div class="font-bold text-[#171717]">RETAIL CASH RECEIPT</div>
+                  <div class="text-[#707070]">#INV-2026-0914</div>
+                  <div id="previewModeTag" class="mt-1 inline-block rounded border border-dashed border-[#171717]/30 px-2 py-0.5 text-[10px] font-bold text-[#171717]">
+                    BOOKSHOP + F3 SERVICES ON
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Category Sample Rows -->
+              <div class="mt-5">
+                <div class="grid grid-cols-[1fr_50px_90px] border-b border-dashed border-[#171717]/25 pb-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[#707070]">
+                  <span>Item Description</span>
+                  <span class="text-center">Qty</span>
+                  <span class="text-right">Amount</span>
+                </div>
+                <div id="wlPreviewRows" class="divide-y divide-dashed divide-[#171717]/15 text-sm">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t-2 border-dashed border-[#171717] pt-4">
+                <span class="font-mono text-xs font-bold uppercase text-[#707070]">Receipt Net Total</span>
+                <span id="wlPreviewTotal" class="font-display text-2xl font-bold text-[#171717]">Rs. 1,350.00</span>
+              </div>
+
+              <div class="mt-6 rounded-xl bg-[#e9e1d5] px-4 py-3 text-center">
+                <p class="text-xs font-semibold text-[#171717]">Thank you for your business! Goods exchangeable within 7 days.</p>
+                <p class="mt-1 font-mono text-[10px] font-bold text-[#707070]">POS Software Powered by Inkoart &bull; inkoart.online</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Editorial User Manual Showcase & Hardware Compatibility (#d2d0cd Stone Grey) -->
+      <section id="guide" class="border-y border-[#171717]/12 bg-[#d2d0cd] py-20 sm:py-24 scroll-mt-16">
+        <div class="mx-auto max-w-[1220px] px-4 sm:px-8">
+          <div class="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#db0031]">04 / Non-Technical User Guide</span>
+              <h2 class="font-display mt-3 text-[clamp(2.6rem,5vw,4.5rem)] font-semibold leading-[.88] text-[#171717]">
+                Train your cashier in 15 minutes.
+              </h2>
+              <p class="mt-5 max-w-[440px] text-[15px] leading-7 text-[#171717]/75">
+                Written in plain, friendly language for store owners and counter staff &mdash; covering barcode scanning, returns, supplier GRNs, and shift closing.
+              </p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="Hiru_Bookshop_POS_User_Manual.pdf"
+                  download="Inkoart_POS_User_Manual.pdf"
+                  class="group inline-flex items-center gap-2.5 rounded-full bg-[#171717] px-5 py-3.5 text-sm font-bold text-[#f7f2eb] transition-transform hover:-translate-y-0.5"
+                >
+                  <span>Download PDF Manual (1.4 MB)</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="magnetic-arrow text-[#db0031]"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                </a>
+                <a
+                  href="USER_GUIDE.html"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 rounded-full border border-[#171717]/25 bg-[#f7f2eb] px-5 py-3.5 text-sm font-bold text-[#171717] transition-colors hover:border-[#db0031] hover:text-[#db0031]"
+                >
+                  <span>Open Web Guide</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- 4 Manual Chapters Editorial Grid -->
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-[#171717]/12 bg-[#f7f2eb] p-5">
+                <span class="font-mono text-[10px] font-bold text-[#db0031]">CHAPTER 01</span>
+                <h3 class="font-display mt-2 text-xl font-semibold">First-Run Setup &amp; Store Logo</h3>
+                <p class="mt-2 text-xs leading-5 text-[#171717]/65">Configure shop name, hotline, receipt footer, and hardware printers in 60 seconds.</p>
+              </div>
+              <div class="rounded-2xl border border-[#171717]/12 bg-[#f7f2eb] p-5">
+                <span class="font-mono text-[10px] font-bold text-[#db0031]">CHAPTER 02</span>
+                <h3 class="font-display mt-2 text-xl font-semibold">Counter Checkout &amp; Returns</h3>
+                <p class="mt-2 text-xs leading-5 text-[#171717]/65">Barcode scans, shortcuts (+ / -), split discounts, WhatsApp bills, and exchange slips.</p>
+              </div>
+              <div class="rounded-2xl border border-[#171717]/12 bg-[#f7f2eb] p-5">
+                <span class="font-mono text-[10px] font-bold text-[#db0031]">CHAPTER 03</span>
+                <h3 class="font-display mt-2 text-xl font-semibold">Inventory, Excel Import &amp; GRN</h3>
+                <p class="mt-2 text-xs leading-5 text-[#171717]/65">Bulk upload stock via CSV, track supplier invoices, and review reorder warnings.</p>
+              </div>
+              <div class="rounded-2xl border border-[#171717]/12 bg-[#f7f2eb] p-5">
+                <span class="font-mono text-[10px] font-bold text-[#db0031]">CHAPTER 04</span>
+                <h3 class="font-display mt-2 text-xl font-semibold">Credit Book, Z-Report &amp; Backups</h3>
+                <p class="mt-2 text-xs leading-5 text-[#171717]/65">Reconcile till cash at shift end, lock cashier permissions, and automate daily backups.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plug & Play Hardware Strip -->
+          <div class="mt-12 grid gap-3 border-t border-[#171717]/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="flex items-center gap-3 rounded-xl bg-[#e9e1d5] px-4 py-3">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#171717] text-[#db0031]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-[#171717]">80mm / 58mm Thermal</div>
+                <div class="text-[11px] text-[#707070]">USB, LAN &amp; Bluetooth</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl bg-[#e9e1d5] px-4 py-3">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#171717] text-[#db0031]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-[#171717]">A4 Office Printers</div>
+                <div class="text-[11px] text-[#707070]">Full Reports &amp; GRN Vouchers</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl bg-[#e9e1d5] px-4 py-3">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#171717] text-[#db0031]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="8" x2="8" y1="7" y2="17"/><line x1="12" x2="12" y1="7" y2="17"/><line x1="16" x2="16" y1="7" y2="17"/></svg>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-[#171717]">1D &amp; 2D Barcode Guns</div>
+                <div class="text-[11px] text-[#707070]">Wired &amp; 2.4G Wireless</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl bg-[#e9e1d5] px-4 py-3">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#171717] text-[#db0031]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-[#171717]">RJ11 Cash Drawers</div>
+                <div class="text-[11px] text-[#707070]">Auto-kick on Cash Print</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Perforated Software License Ticket & Web3Forms Lead Capture (#register on #171717 Dark Vault) -->
+      <section id="register" class="relative overflow-hidden bg-[#171717] py-20 text-[#f7f2eb] sm:py-28 scroll-mt-16">
+        <div class="hero-grid-dark pointer-events-none absolute inset-0 opacity-40"></div>
+
+        <div class="relative mx-auto max-w-[1180px] px-4 sm:px-8">
+          <div class="mb-12 text-center">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#db0031]">05 / Free Lifetime Activation</span>
+            <h2 class="font-display mt-3 text-[clamp(2.8rem,6vw,5.4rem)] font-semibold leading-[.88]">
+              Claim your free copy.
+            </h2>
+            <p class="mx-auto mt-4 max-w-[520px] text-sm leading-6 text-[#f7f2eb]/65">
+              Register your business details on the activation ticket below to unlock the immediate `.exe` installer download. Zero hidden subscriptions.
+            </p>
+          </div>
+
+          <!-- Perforated Software Pass Ticket -->
+          <div class="relative grid overflow-hidden rounded-[28px] border border-[#f7f2eb]/15 shadow-2xl lg:grid-cols-[.72fr_1.28fr]">
+            <!-- Semicircular Ticket Cutouts -->
+            <div class="hidden lg:block absolute left-[36%] -top-4 h-8 w-8 -translate-x-1/2 rounded-full bg-[#171717] z-10 border-b border-[#f7f2eb]/15"></div>
+            <div class="hidden lg:block absolute left-[36%] -bottom-4 h-8 w-8 -translate-x-1/2 rounded-full bg-[#171717] z-10 border-t border-[#f7f2eb]/15"></div>
+
+            <!-- Left Stub (#353535 Graphite) -->
+            <div class="flex flex-col justify-between bg-[#353535] p-7 sm:p-9 lg:border-r-2 lg:border-dashed lg:border-[#f7f2eb]/20">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#db0031] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#171717]">
+                    PASS #KO-POS-FREE
+                  </span>
+                  <span class="font-mono text-xs text-[#f7f2eb]/55">v1.0.0</span>
+                </div>
+
+                <h3 class="font-display mt-6 text-3xl font-semibold leading-[.95] text-[#f7f2eb]">
+                  Inkoart POS Community Edition
+                </h3>
+                <p class="mt-3 text-sm leading-6 text-[#f7f2eb]/65">
+                  Full offline installer packaged for Windows 10 &amp; Windows 11 64-bit PCs.
+                </p>
+
+                <dl class="mt-8 space-y-3 border-t border-[#f7f2eb]/15 pt-5 font-mono text-xs">
+                  <div class="flex justify-between">
+                    <dt class="text-[#f7f2eb]/50">INSTALLER SIZE</dt>
+                    <dd class="font-bold text-[#f7f2eb]">130.4 MB (.EXE)</dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-[#f7f2eb]/50">DATABASE</dt>
+                    <dd class="font-bold text-[#f7f2eb]">Local SQLite</dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-[#f7f2eb]/50">LICENSE FEE</dt>
+                    <dd class="font-bold text-[#db0031]">0 LKR FOREVER</dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-[#f7f2eb]/50">UPDATES</dt>
+                    <dd class="font-bold text-[#f7f2eb]">Auto Silent</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Barcode Decorative Ticket Footer -->
+              <div class="mt-8 border-t border-[#f7f2eb]/15 pt-5">
+                <div class="flex h-8 items-end gap-[3px] opacity-70" aria-hidden="true">
+                  <span class="h-full w-1 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-0.5 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-1.5 bg-[#f7f2eb]"></span>
+                  <span class="h-3/4 w-0.5 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-1 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-2 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-0.5 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-1 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-1.5 bg-[#db0031]"></span>
+                  <span class="h-full w-0.5 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-1 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-2 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-0.5 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-1 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-1.5 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-0.5 bg-[#f7f2eb]"></span>
+                  <span class="h-full w-1 bg-[#db0031]"></span>
+                  <span class="h-full w-1 bg-[#f7f2eb]"></span>
+                </div>
+                <div class="mt-2 font-mono text-[10px] tracking-[0.2em] text-[#f7f2eb]/45">
+                  INKOART.ONLINE // COLOMBO, LK
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Form (#f7f2eb Warm Alabaster Cream) -->
+            <div class="bg-[#f7f2eb] p-6 text-[#171717] sm:p-10">
+              <!-- Activated / Download State -->
+              <div id="submittedState" class="hidden min-h-[420px] flex-col justify-between">
+                <div>
+                  <div class="mb-6 grid h-14 w-14 place-items-center rounded-full bg-[#db0031] text-[#f7f2eb]">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </div>
+                  <p class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#707070]">Activation Pass Ready</p>
+                  <h3 class="font-display mt-2 text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[.9]">
+                    Download starting for <span id="submittedShopName" class="text-[#db0031]">your shop</span>.
+                  </h3>
+                  <p class="mt-4 max-w-[440px] text-sm leading-6 text-[#171717]/70">
+                    Thank you, <span id="submittedFirstName" class="font-bold text-[#171717]">friend</span>. Run the downloaded installer and complete the 60-second setup wizard. If it didn't start automatically, click below:
+                  </p>
+
+                  <div class="mt-7 flex flex-wrap gap-3">
+                    <a
+                      id="directExeLink"
+                      href="release/Inkoart POS Setup 1.0.0.exe"
+                      download
+                      class="group inline-flex items-center gap-3 rounded-xl bg-[#171717] px-6 py-4 text-sm font-bold text-[#f7f2eb] transition-transform hover:-translate-y-0.5"
+                    >
+                      <span>Download Inkoart POS Setup 1.0.0.exe</span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-[#db0031]"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    </a>
+                    <a
+                      href="Hiru_Bookshop_POS_User_Manual.pdf"
+                      download="Inkoart_POS_User_Manual.pdf"
+                      class="inline-flex items-center gap-2 rounded-xl border border-[#171717]/20 px-4 py-4 text-sm font-bold text-[#171717] hover:bg-[#e9e1d5]"
+                    >
+                      User Manual (PDF)
+                    </a>
+                  </div>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#171717]/12 pt-5 text-xs text-[#171717]/65">
+                  <span>Need installation support? WhatsApp <strong class="text-[#171717]">+94 76 532 8415</strong></span>
+                  <button type="button" onclick="resetLeadForm()" class="font-bold text-[#db0031] underline cursor-pointer">Register another shop</button>
+                </div>
+              </div>
+
+              <!-- Lead Registration Form -->
+              <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="space-y-4">
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <label class="block">
+                    <span class="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/60">Your Name <span class="text-[#db0031]">*</span></span>
+                    <input type="text" required id="fieldName" name="name" placeholder="Kasun Perera" class="w-full rounded-xl border border-[#171717]/15 bg-[#e9e1d5]/55 px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-[#171717]/35 focus:border-[#171717]" />
+                  </label>
+                  <label class="block">
+                    <span class="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/60">Email Address <span class="text-[#db0031]">*</span></span>
+                    <input type="email" required id="fieldEmail" name="email" placeholder="owner@shop.lk" class="w-full rounded-xl border border-[#171717]/15 bg-[#e9e1d5]/55 px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-[#171717]/35 focus:border-[#171717]" />
+                  </label>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <label class="block">
+                    <span class="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/60">Shop / Business Name <span class="text-[#db0031]">*</span></span>
+                    <input type="text" required id="fieldBusinessName" name="businessName" placeholder="Your store name" class="w-full rounded-xl border border-[#171717]/15 bg-[#e9e1d5]/55 px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-[#171717]/35 focus:border-[#171717]" />
+                  </label>
+                  <label class="block">
+                    <span class="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/60">Phone / WhatsApp <span class="text-[#db0031]">*</span></span>
+                    <input type="tel" required id="fieldPhone" name="phone" placeholder="+94 76 532 8415" class="w-full rounded-xl border border-[#171717]/15 bg-[#e9e1d5]/55 px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-[#171717]/35 focus:border-[#171717]" />
+                  </label>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <label class="block">
+                    <span class="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/60">City / Town <span class="text-[#db0031]">*</span></span>
+                    <input type="text" required id="fieldCity" name="city" placeholder="Colombo, Kandy, Galle..." class="w-full rounded-xl border border-[#171717]/15 bg-[#e9e1d5]/55 px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-[#171717]/35 focus:border-[#171717]" />
+                  </label>
+                  <label class="relative block">
+                    <span class="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/60">Business Type <span class="text-[#db0031]">*</span></span>
+                    <select required id="fieldBusinessType" name="businessType" class="w-full appearance-none rounded-xl border border-[#171717]/15 bg-[#e9e1d5]/55 px-4 py-3 text-[15px] outline-none transition-colors focus:border-[#171717]">
+                      <option value="" disabled selected>Select one</option>
+                      <option value="Bookshop & Communication">Bookshop &amp; Communication</option>
+                      <option value="Supermart & Retail Grocery">Supermart &amp; Retail Grocery</option>
+                      <option value="Hardware & Electronics">Hardware &amp; Electronics</option>
+                      <option value="Pharmacy & Medical">Pharmacy &amp; Medical</option>
+                      <option value="Apparel & Textiles">Apparel &amp; Textiles</option>
+                      <option value="Wholesale / Other">Wholesale / Other</option>
+                    </select>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute bottom-3.5 right-4 text-[#171717]/50"><path d="m6 9 6 6 6-6"/></svg>
+                  </label>
+                </div>
+
+                <label class="block">
+                  <span class="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/60">Optional Note (Website / Custom Integration?)</span>
+                  <textarea id="fieldMessage" name="message" rows="2" placeholder="Let us know if you also want help building an online website or automation..." class="w-full resize-none rounded-xl border border-[#171717]/15 bg-[#e9e1d5]/55 px-4 py-3 text-[14px] outline-none transition-colors placeholder:text-[#171717]/35 focus:border-[#171717]"></textarea>
+                </label>
+
+                <button
+                  type="submit"
+                  id="submitQuoteBtn"
+                  class="group flex w-full items-center justify-between rounded-xl bg-[#db0031] px-5 py-4 text-left text-sm font-bold text-[#f7f2eb] transition-all hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer"
+                >
+                  <span id="submitQuoteBtnText">Unlock &amp; Download Inkoart POS (.exe)</span>
+                  <svg id="submitQuoteArrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="magnetic-arrow text-[#171717]"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Editorial Footer with Subtle KOart Typographic Watermark -->
+      <footer class="overflow-hidden bg-[#171717] text-[#f7f2eb] border-t border-[#f7f2eb]/10">
+        <div class="mx-auto max-w-[1220px] px-4 pt-14 pb-10 sm:px-8">
+          <div class="flex flex-col justify-between gap-10 border-b border-[#f7f2eb]/15 pb-10 md:flex-row md:items-end">
+            <div>
+              <a href="https://inkoart.online" class="inline-flex items-center gap-1.5 text-[#f7f2eb]">
+                <img src="koart-logo.png" alt="KOart Digital Agency" class="h-10 w-10 object-contain" />
+                <span class="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.07em]">art</span>
+              </a>
+              <p class="mt-4 max-w-[290px] text-sm leading-6 text-[#f7f2eb]/55">
+                Sri Lankan roots, digital reach. Building websites, automations, and free tools that keep small businesses moving.
+              </p>
+
+              <div class="mt-5 flex flex-col gap-2 text-xs text-[#f7f2eb]/70">
+                <a href="mailto:info@inkoart.online" class="inline-flex items-center gap-2 transition-colors hover:text-[#db0031]">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#db0031]"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>info@inkoart.online</span>
+                </a>
+                <div class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <a href="tel:+94765328415" class="inline-flex items-center gap-2 transition-colors hover:text-[#db0031]">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#db0031]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>+94 76 532 8415</span>
+                  </a>
+                  <span class="text-[#f7f2eb]/20">&bull;</span>
+                  <a href="tel:+94724207000" class="transition-colors hover:text-[#db0031]">
+                    <span>+94 72 420 7000</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#f7f2eb]/65">
+              <a href="https://inkoart.online/#build" class="transition-colors hover:text-[#db0031]">KOart Build</a>
+              <a href="https://inkoart.online/#studio" class="transition-colors hover:text-[#db0031]">KOart Studio</a>
+              <a href="#simulator" class="transition-colors hover:text-[#db0031]">POS Simulator</a>
+              <a href="#guide" class="transition-colors hover:text-[#db0031]">User Manual</a>
+              <a href="#top" class="transition-colors hover:text-[#db0031]">Back to top &uarr;</a>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center justify-between gap-4 pt-6 text-[11px] uppercase tracking-[0.13em] text-[#f7f2eb]/35 sm:flex-row">
+            <span>&copy; 2026 KOart Digital Solutions</span>
+
+            <div class="flex items-center gap-5 text-[#f7f2eb]/50">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="KOart on Facebook" class="transition-colors hover:text-[#db0031]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="KOart on Instagram" class="transition-colors hover:text-[#db0031]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </a>
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="KOart on TikTok" class="transition-colors hover:text-[#db0031]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="KOart on LinkedIn" class="transition-colors hover:text-[#db0031]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              Colombo / Sri Lanka
+            </span>
+          </div>
+
+          <!-- Editorial Oversized Typography Watermark -->
+          <div class="pointer-events-none select-none pt-10 text-center font-display text-[clamp(3.6rem,13vw,11rem)] font-bold leading-none tracking-[-0.06em] text-[#f7f2eb]/[0.04]">
+            INKOART POS
+          </div>
+        </div>
+      </footer>
+
+      <!-- Floating WhatsApp Contact Button -->
+      <aside aria-label="WhatsApp Contact">
+        <a
+          href="https://wa.me/94765328415?text=Hi%20KOart%2C%20I'd%20like%20to%20know%20more%20about%20Inkoart%20POS"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_22px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
+        >
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+        </a>
+      </aside>
+    </main>
+
+    <script>
+      // ── Safe HTML Escaping Utility
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      // ── 1. Mobile Navigation Drawer
+      let mobileNavOpen = false;
+      function toggleMobileNav() {
+        mobileNavOpen = !mobileNavOpen;
+        document.getElementById('mobileNavDrawer').classList.toggle('hidden', !mobileNavOpen);
+        document.getElementById('navBurger').classList.toggle('hidden', mobileNavOpen);
+        document.getElementById('navClose').classList.toggle('hidden', !mobileNavOpen);
+      }
+      function closeMobileNav() {
+        if (mobileNavOpen) toggleMobileNav();
+      }
+
+      // ── 2. Interactive Desktop POS Simulator & Live Emerging Receipt
+      let simCart = [
+        { title: 'CR Book 120p Ruled', price: 240, qty: 2 },
+        { title: 'Atlas Chooty Pen', price: 45, qty: 3 },
+        { title: 'Photocopy A4 (B&W)', price: 15, qty: 10 },
+      ];
+      let simDiscountOn = false;
+      let simPaymentMode = 'CASH';
+
+      function simAddItem(title, price) {
+        const existing = simCart.find((i) => i.title === title);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          simCart.push({ title, price, qty: 1 });
+        }
+        renderSimulator();
+      }
+
+      function simUpdateQty(index, delta) {
+        if (!simCart[index]) return;
+        simCart[index].qty += delta;
+        if (simCart[index].qty <= 0) {
+          simCart.splice(index, 1);
+        }
+        renderSimulator();
+      }
+
+      function simClearCart() {
+        simCart = [];
+        renderSimulator();
+      }
+
+      function simToggleDiscount() {
+        simDiscountOn = !simDiscountOn;
+        renderSimulator();
+      }
+
+      function simSetPayment(mode) {
+        simPaymentMode = mode;
+        renderSimulator();
+      }
+
+      function formatRs(val) {
+        return 'Rs. ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function renderSimulator() {
+        const listEl = document.getElementById('simCartList');
+        const countEl = document.getElementById('simItemCount');
+        const recItemsEl = document.getElementById('simReceiptItems');
+        const totalUnits = simCart.reduce((s, i) => s + i.qty, 0);
+        countEl.textContent = totalUnits + (totalUnits === 1 ? ' unit' : ' units');
+
+        if (simCart.length === 0) {
+          listEl.innerHTML = '<div class="py-10 text-center font-mono text-xs text-[#f7f2eb]/40">Cart empty &mdash; click any item above to scan into the till.</div>';
+          recItemsEl.innerHTML = '<div class="py-4 text-center text-[#707070]">No items scanned</div>';
+        } else {
+          listEl.innerHTML = simCart.map((item, idx) => `
+            <div class="flex items-center justify-between py-2.5 text-xs">
+              <div class="min-w-0 pr-3">
+                <div class="font-semibold text-[#f7f2eb] truncate">${escapeHtml(item.title)}</div>
+                <div class="font-mono text-[10px] text-[#f7f2eb]/55">${formatRs(item.price)} each</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="simUpdateQty(${idx}, -1)" class="grid h-6 w-6 place-items-center rounded bg-[#353535] font-mono text-xs font-bold text-[#f7f2eb] hover:bg-[#db0031] cursor-pointer">-</button>
+                <span class="w-5 text-center font-mono font-bold">${item.qty}</span>
+                <button type="button" onclick="simUpdateQty(${idx}, 1)" class="grid h-6 w-6 place-items-center rounded bg-[#353535] font-mono text-xs font-bold text-[#f7f2eb] hover:bg-[#db0031] cursor-pointer">+</button>
+                <span class="ml-2 w-20 text-right font-mono font-bold text-[#f7f2eb]">${formatRs(item.price * item.qty)}</span>
+              </div>
+            </div>
+          `).join('');
+
+          recItemsEl.innerHTML = simCart.map((item) => `
+            <div class="flex justify-between gap-2">
+              <span class="truncate">${escapeHtml(item.title)} x${item.qty}</span>
+              <span class="shrink-0 font-bold">${(item.price * item.qty).toFixed(2)}</span>
+            </div>
+          `).join('');
+        }
+
+        const subtotal = simCart.reduce((s, i) => s + i.price * i.qty, 0);
+        const discountAmt = simDiscountOn ? subtotal * 0.05 : 0;
+        const netTotal = Math.max(0, subtotal - discountAmt);
+
+        document.getElementById('recSubtotal').textContent = formatRs(subtotal);
+        document.getElementById('recDiscount').textContent = '-' + formatRs(discountAmt);
+        document.getElementById('recDiscountRow').classList.toggle('hidden', !simDiscountOn || subtotal === 0);
+        document.getElementById('recTotal').textContent = formatRs(netTotal);
+        document.getElementById('recPayBadge').textContent = simPaymentMode + ' RECEIPT';
+
+        const discBtn = document.getElementById('simDiscountBtn');
+        discBtn.textContent = `[F4] 5% Bill Discount: ${simDiscountOn ? 'ON' : 'OFF'}`;
+        discBtn.className = simDiscountOn
+          ? 'rounded-full border border-[#db0031] bg-[#db0031]/20 px-3 py-1.5 font-mono text-[11px] font-bold text-[#db0031] cursor-pointer'
+          : 'rounded-full border border-[#f7f2eb]/20 px-3 py-1.5 font-mono text-[11px] font-bold text-[#f7f2eb]/80 hover:border-[#db0031] cursor-pointer';
+
+        const activeBtnCls = 'rounded-full bg-[#db0031] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#f7f2eb] cursor-pointer';
+        const idleBtnCls = 'rounded-full border border-[#f7f2eb]/20 px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#f7f2eb]/80 hover:border-[#db0031] cursor-pointer';
+        document.getElementById('payCashBtn').className = simPaymentMode === 'CASH' ? activeBtnCls : idleBtnCls;
+        document.getElementById('payCardBtn').className = simPaymentMode === 'CARD' ? activeBtnCls : idleBtnCls;
+        document.getElementById('payCreditBtn').className = simPaymentMode === 'CREDIT' ? activeBtnCls : idleBtnCls;
+      }
+      renderSimulator();
+
+      // ── 3. Interactive Mechanical Keycap Readout
+      const keycapData = [
+        { key: 'ENTER', desc: 'Adds the scanned barcode or highlighted search product straight into the till cart.' },
+        { key: '+ / F1', desc: 'Opens the Cash Tendered modal, computes exact customer change, prints receipt, and kicks the cash drawer.' },
+        { key: '- / F2', desc: 'Executes an immediate Card Sale in one keystroke without extra popups.' },
+        { key: 'F3', desc: 'Launches the Communication Services calculator for instant Photocopy, Laminating, and Binding pricing.' },
+        { key: 'F4', desc: 'Jumps cursor focus straight to the Bill-Level Discount (% or Rs.) field.' },
+        { key: 'F6', desc: 'Opens the Customer Credit & Loyalty picker to bill on credit or accrue loyalty points.' },
+      ];
+
+      function selectKeycap(activeIdx) {
+        const cards = document.querySelectorAll('#keycapGrid button');
+        cards.forEach((btn, idx) => {
+          const isSelected = idx === activeIdx;
+          const kText = keycapData[idx].key;
+          const labelEl = btn.querySelectorAll('div')[1];
+          const labelTxt = labelEl ? labelEl.textContent : '';
+          btn.className = isSelected
+            ? 'pos-keycap rounded-2xl border border-[#db0031] bg-[#db0031] p-4 text-left shadow-[0_5px_0_#9e0023] cursor-pointer'
+            : 'pos-keycap rounded-2xl border border-[#f7f2eb]/15 bg-[#353535] p-4 text-left shadow-[0_5px_0_#0a0a0a] hover:border-[#f7f2eb]/40 cursor-pointer';
+          btn.innerHTML = `
+            <div class="font-mono text-xs font-bold ${isSelected ? 'text-[#171717]' : 'text-[#db0031]'}">${kText}</div>
+            <div class="mt-2 text-sm font-bold ${isSelected ? 'text-[#171717]' : 'text-[#f7f2eb]'}">${labelTxt}</div>
+          `;
+        });
+        document.getElementById('keyTelemetryBadge').textContent = 'KEY: ' + keycapData[activeIdx].key;
+        document.getElementById('keyTelemetryText').textContent = keycapData[activeIdx].desc;
+      }
+
+      // ── 4. Interactive 5-Module Switcher ("Inside the Architecture")
+      const modulesData = [
+        {
+          id: '01',
+          tab: 'Speed Billing & WhatsApp',
+          eyebrow: 'MODULE 01 // FRONT COUNTER',
+          title: 'Checkout built for peak hours.',
+          summary: 'Combine barcode scans, quick search, line-item percentage or amount discounts, and WhatsApp digital receipts in one unified keyboard-driven counter.',
+          statA: '< 1.8s',
+          statALabel: 'Average scan-to-bill',
+          statB: '80mm / 58mm',
+          statBLabel: 'Thermal rolls + A4 reports',
+          bullets: [
+            'Supports Cash, Card, Customer Credit & Sales Returns',
+            'Sends cleanly formatted itemized bills directly to WhatsApp',
+            'Optional Photocopy, Print & Binding quick calculator (toggleable)',
+          ],
+          mockRows: [
+            ['Receipt #INV-0482 &bull; Walk-in Cash', 'Rs. 1,450.00'],
+            ['Receipt #INV-0483 &bull; Card Visa', 'Rs. 3,200.00'],
+            ['WhatsApp Digital Copy Delivered', 'SUCCESS'],
+          ],
+        },
+        {
+          id: '02',
+          tab: 'FIFO Inventory & Supplier GRN',
+          eyebrow: 'MODULE 02 // STOCK LEDGER',
+          title: 'True batch costing & supplier payables.',
+          summary: 'Every Goods Received Note (GRN) logs exact cost prices using First-In-First-Out valuation, so profit margins stay accurate when supplier prices fluctuate.',
+          statA: 'FIFO',
+          statALabel: 'Batch inventory engine',
+          statB: 'CSV / Excel',
+          statBLabel: '1-click bulk import',
+          bullets: [
+            'Automatic low-stock & reorder level warnings in real time',
+            'Track unpaid distributor credit GRN invoices by due date',
+            'Download pre-formatted Excel templates & export full stock audits',
+          ],
+          mockRows: [
+            ['GRN #412 &bull; Atlas Axillia Dist.', '+450 Units In'],
+            ['Batch Valuation Method', 'FIFO Active'],
+            ['Low Stock Alerts Active', '12 SKUs Flagged'],
+          ],
+        },
+        {
+          id: '03',
+          tab: 'Customer Credit & Loyalty',
+          eyebrow: 'MODULE 03 // CREDIT BOOK',
+          title: 'Zero forgotten credit balances.',
+          summary: 'Issue credit invoices with individual credit limits, log partial installment settlements, reward repeat shoppers with points, and send WhatsApp balance reminders.',
+          statA: '1-Click',
+          statALabel: 'WhatsApp balance alerts',
+          statB: '100%',
+          statBLabel: 'Audit trail per customer',
+          bullets: [
+            'Automatic credit limit warnings before exceeding customer caps',
+            'Detailed customer statement ledger with date-stamped settlements',
+            'Built-in loyalty point earning on every cash or card bill',
+          ],
+          mockRows: [
+            ['K. Wijeratne &bull; Credit Limit', 'Rs. 25,000.00'],
+            ['Current Outstanding Balance', 'Rs. 8,400.00'],
+            ['Loyalty Balance Accrued', '420 Points'],
+          ],
+        },
+        {
+          id: '04',
+          tab: 'Cashbook & Shift Z-Report',
+          eyebrow: 'MODULE 04 // FINANCE & AUDIT',
+          title: 'Count the till down to the last rupee.',
+          summary: 'Record shop expenses, supplier payouts, and cash drawer floats in a daily cashbook. At closing time, print a signed Z-Report verifying physical cash.',
+          statA: 'Live P&amp;L',
+          statALabel: 'Gross margin calculation',
+          statB: 'Z-Report',
+          statBLabel: 'Official shift close slip',
+          bullets: [
+            'Expected Drawer Cash vs Physical Counted Cash variance check',
+            'Daily, weekly, and custom date-range sales & profit analytics',
+            'Automatic folder backups to Pen Drive, OneDrive, or Google Drive',
+          ],
+          mockRows: [
+            ['Opening Cash + Today Cash Sales', 'Rs. 48,750.00'],
+            ['Shop Expenses Recorded', '-Rs. 2,100.00'],
+            ['Expected Drawer Close Balance', 'Rs. 46,650.00'],
+          ],
+        },
+        {
+          id: '05',
+          tab: 'Cashier Lock & Google 2FA',
+          eyebrow: 'MODULE 05 // SECURITY & ROLES',
+          title: 'Cashiers sell. Owners control.',
+          summary: 'Keep counter staff focused on billing while protecting inventory edits, cost prices, cashbook logs, and financial reports behind PIN & Google Authenticator 2FA.',
+          statA: '2FA TOTP',
+          statALabel: 'Google Authenticator lock',
+          statB: '2 Modes',
+          statBLabel: 'Cashier vs Manager Mode',
+          bullets: [
+            'Customizable lock toggles for Reports, GRN, Cashbook & Backups',
+            'Instant 1-click lock button plus configurable inactivity auto-lock',
+            'QR-code setup compatible with Google Authenticator or Authy',
+          ],
+          mockRows: [
+            ['Active Terminal Mode', 'Cashier Locked'],
+            ['Manager Profit Analytics', 'PIN + 2FA Required'],
+            ['Auto-Lock Inactivity Timer', '10 Minutes'],
+          ],
+        },
+      ];
+      let activeModuleIdx = 0;
+
+      function setActiveModule(idx) {
+        activeModuleIdx = idx;
+        renderModules();
+      }
+
+      function renderModules() {
+        const tabsEl = document.getElementById('moduleTabs');
+        const stageEl = document.getElementById('moduleStage');
+
+        tabsEl.innerHTML = modulesData.map((m, idx) => {
+          const isActive = idx === activeModuleIdx;
+          return `
+            <button
+              type="button"
+              onclick="setActiveModule(${idx})"
+              class="shrink-0 flex items-center justify-between gap-3 rounded-2xl border px-5 py-4 text-left transition-all cursor-pointer ${
+                isActive
+                  ? 'border-[#171717] bg-[#171717] text-[#f7f2eb] shadow-lg'
+                  : 'border-[#171717]/12 bg-[#f7f2eb]/70 text-[#171717] hover:bg-[#f7f2eb]'
+              }"
+            >
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs font-bold ${isActive ? 'text-[#db0031]' : 'text-[#707070]'}">${m.id}</span>
+                <span class="text-sm font-bold whitespace-nowrap lg:whitespace-normal">${m.tab}</span>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden lg:block ${isActive ? 'text-[#db0031]' : 'text-[#171717]/30'}"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          `;
+        }).join('');
+
+        const mod = modulesData[activeModuleIdx];
+        stageEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#171717]/12 pb-5">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#db0031]">${mod.eyebrow}</span>
+            <div class="flex gap-4 font-mono text-xs">
+              <div><strong class="text-[#171717]">${mod.statA}</strong> <span class="text-[#707070]">${mod.statALabel}</span></div>
+              <div><strong class="text-[#db0031]">${mod.statB}</strong> <span class="text-[#707070]">${mod.statBLabel}</span></div>
+            </div>
+          </div>
+
+          <h3 class="font-display mt-6 text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-[.94] text-[#171717]">
+            ${mod.title}
+          </h3>
+          <p class="mt-4 text-[15px] leading-7 text-[#171717]/70">
+            ${mod.summary}
+          </p>
+
+          <ul class="mt-6 space-y-2.5">
+            ${mod.bullets.map((b) => `
+              <li class="flex items-start gap-2.5 text-sm font-semibold text-[#171717]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0 text-[#db0031]"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+
+          <div class="mt-7 rounded-2xl border border-[#171717]/12 bg-[#171717] p-4 text-[#f7f2eb]">
+            <div class="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#db0031]">Live Screen Telemetry</div>
+            <div class="divide-y divide-[#f7f2eb]/10 font-mono text-xs">
+              ${mod.mockRows.map(([k, v]) => `
+                <div class="flex items-center justify-between py-2">
+                  <span class="text-[#f7f2eb]/70">${k}</span>
+                  <span class="font-bold text-[#f7f2eb]">${v}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      renderModules();
+
+      // ── 5. Interactive White-Label Invoice Customizer
+      const wlCatalogs = {
+        bookshop: {
+          tag: 'BOOKSHOP + F3 SERVICES ON',
+          businessType: 'Bookshop & Communication',
+          items: [
+            ['G.C.E. O/L Mathematics Past Papers', 1, 650],
+            ['Promate Exercise Book 160p', 2, 220],
+            ['A4 Color Printout & Spiral Binding (F3)', 1, 260],
+          ],
+        },
+        supermart: {
+          tag: 'RETAIL / SUPERMART MODE',
+          businessType: 'Supermart & Retail Grocery',
+          items: [
+            ['Anchor Full Cream Milk 400g', 2, 1080],
+            ['Maliban Cream Cracker 190g', 1, 340],
+            ['Ceylon Fresh Black Tea 200g', 1, 690],
+          ],
+        },
+        hardware: {
+          tag: 'HARDWARE & ELECTRONICS',
+          businessType: 'Hardware & Electronics',
+          items: [
+            ['12W LED Daylight Bulb (2-Yr Warranty)', 3, 620],
+            ['Heavy Duty 5m Extension Cord', 1, 1850],
+            ['PVC Insulation Tape Roll', 2, 150],
+          ],
+        },
+        pharmacy: {
+          tag: 'PHARMACY / MEDICAL RETAIL',
+          businessType: 'Pharmacy & Medical',
+          items: [
+            ['Digital Infrared Thermometer', 1, 3450],
+            ['Vitamin C 1000mg Chewable (Pack)', 2, 480],
+            ['Antiseptic Surgical Solution 250ml', 1, 520],
+          ],
+        },
+      };
+      let currentWlCat = 'bookshop';
+
+      function setWlCategory(catKey) {
+        currentWlCat = catKey;
+        const buttons = document.querySelectorAll('.wl-cat-btn');
+        const keys = ['bookshop', 'supermart', 'hardware', 'pharmacy'];
+        buttons.forEach((btn, idx) => {
+          const active = keys[idx] === catKey;
+          btn.className = active
+            ? 'wl-cat-btn rounded-full bg-[#171717] px-3.5 py-1.5 text-xs font-bold text-[#f7f2eb] cursor-pointer'
+            : 'wl-cat-btn rounded-full border border-[#171717]/20 bg-[#f7f2eb] px-3.5 py-1.5 text-xs font-bold text-[#171717] cursor-pointer';
+        });
+        updateWhiteLabelPreview();
+      }
+
+      function updateWhiteLabelPreview() {
+        const shopVal = document.getElementById('wlShopName').value.trim() || 'Your Store Name Here';
+        const addrVal = document.getElementById('wlShopAddress').value.trim() || 'Store Address & Hotline';
+        const cat = wlCatalogs[currentWlCat];
+
+        document.getElementById('previewShopTitle').textContent = shopVal;
+        document.getElementById('previewShopMeta').textContent = addrVal;
+        document.getElementById('previewModeTag').textContent = cat.tag;
+
+        let total = 0;
+        const rowsHtml = cat.items.map(([name, qty, price]) => {
+          const lineTotal = qty * price;
+          total += lineTotal;
+          return `
+            <div class="grid grid-cols-[1fr_50px_90px] py-2.5 text-[#171717]">
+              <span class="font-medium pr-2">${escapeHtml(name)}</span>
+              <span class="text-center font-mono">${qty}</span>
+              <span class="text-right font-mono font-bold">${lineTotal.toFixed(2)}</span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('wlPreviewRows').innerHTML = rowsHtml;
+        document.getElementById('wlPreviewTotal').textContent = formatRs(total);
+      }
+      updateWhiteLabelPreview();
+
+      function prefillAndScrollToDownload() {
+        const shopVal = document.getElementById('wlShopName').value.trim();
+        const cat = wlCatalogs[currentWlCat];
+        if (shopVal) {
+          document.getElementById('fieldBusinessName').value = shopVal;
+        }
+        if (cat && cat.businessType) {
+          document.getElementById('fieldBusinessType').value = cat.businessType;
+        }
+        document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('fieldName').focus(), 450);
+      }
+
+      // ── 6. Web3Forms Lead Submission + Automatic .EXE Download
+      const WEB3FORMS_ACCESS_KEY = '45d0272c-fe6a-465e-ac07-22649f7e7e1d';
+
+      async function handleLeadSubmit(event) {
+        event.preventDefault();
+        const btn = document.getElementById('submitQuoteBtn');
+        const btnText = document.getElementById('submitQuoteBtnText');
+
+        const name = document.getElementById('fieldName').value.trim();
+        const email = document.getElementById('fieldEmail').value.trim();
+        const businessName = document.getElementById('fieldBusinessName').value.trim();
+        const phone = document.getElementById('fieldPhone').value.trim();
+        const city = document.getElementById('fieldCity').value.trim();
+        const businessType = document.getElementById('fieldBusinessType').value;
+        const extraNotes = document.getElementById('fieldMessage').value.trim();
+
+        btn.disabled = true;
+        btnText.textContent = 'Activating pass & preparing installer...';
+
+        const payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Inkoart POS Download: ${businessName} (${city}) - KOart`,
+          from_name: 'KOart POS Website',
+          name: name,
+          email: email,
+          phone: phone,
+          business_name: businessName,
+          business_type: businessType,
+          city: city,
+          service: 'Inkoart POS v1.0.0 Free Community Edition',
+          message: `POS Download Registration:\nShop: ${businessName}\nType: ${businessType}\nCity: ${city}\nPhone/WhatsApp: ${phone}\nNotes: ${extraNotes || 'None'}`,
+        };
+
+        // Store local backup
+        try {
+          const saved = JSON.parse(localStorage.getItem('koart_pos_leads') || '[]');
+          saved.push({ ...payload, created_at: new Date().toISOString() });
+          localStorage.setItem('koart_pos_leads', JSON.stringify(saved));
+        } catch (err) {}
+
+        // Submit lead to KOart Web3Forms inbox
+        try {
+          await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+        } catch (err) {
+          console.warn('Offline or Web3Forms unreachable, proceeding with direct download:', err);
+        }
+
+        // Transition pass ticket to Activated Download state
+        document.getElementById('submittedFirstName').textContent = name.split(' ')[0] || 'there';
+        document.getElementById('submittedShopName').textContent = businessName || 'your store';
+        document.getElementById('leadForm').classList.add('hidden');
+        const submittedState = document.getElementById('submittedState');
+        submittedState.classList.remove('hidden');
+        submittedState.classList.add('flex');
+
+        // Trigger .exe download automatically
+        const downloadLink = document.getElementById('directExeLink');
+        if (downloadLink) {
+          setTimeout(() => downloadLink.click(), 300);
+        }
+
+        btn.disabled = false;
+        btnText.textContent = 'Unlock & Download Inkoart POS (.exe)';
+      }
+
+      function resetLeadForm() {
+        document.getElementById('leadForm').reset();
+        document.getElementById('leadForm').classList.remove('hidden');
+        const submittedState = document.getElementById('submittedState');
+        submittedState.classList.add('hidden');
+        submittedState.classList.remove('flex');
+      }
+    </script>
+  </body>
+</html>
